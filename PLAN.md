@@ -12,7 +12,8 @@ work and one commit. Nothing is committed or pushed without the user's approval.
 | Library | `transformers` 5.27 or newer. The model card still says to install from git; the release has the model |
 | Python | 3.13, uv project in `src/` |
 | Languages | English first, then Korean |
-| Test audio | The FLEURS clips and expected outputs inside each model repository |
+| Test audio | The FLEURS clips and expected outputs inside each model repository, plus six FLEURS test clips (CC BY 4.0) in `src/samples/fleurs/` with reference text |
+| Release | `v0.1.0` covers phases 1 and 2. Later phases ship as later releases |
 
 ## Verification strategy
 
@@ -38,9 +39,15 @@ work and one commit. Nothing is committed or pushed without the user's approval.
 - [x] Executed notebooks | `✅ test(notebooks): record results for both models`
 - [x] README, roadmap and guides in English and Korean | `📄 docs(readme): publish guides and results`
 
+### Release v0.1.0
+
+- [ ] CI passes on `main`
+- [ ] Code review, then `🚀 release: v0.1.0`
+
 ### Phase 3: your own audio
 
 - [ ] Choose recordings that may be used and write references; keep them out of Git
+- [ ] WER that ignores Korean spacing, next to the current WER and CER
 - [ ] Manifest based evaluation (audio, language, reference) | `✨ feat(eval): evaluate a manifest of recordings`
 - [ ] Report WER and CER per model, with Korean spacing and number formats discussed | `✅ test(eval): record own-audio results`
 
@@ -54,12 +61,7 @@ work and one commit. Nothing is committed or pushed without the user's approval.
 - [ ] Try mlx-audio or GGUF on Apple Silicon and compare speed and memory | `✅ test(runtime): compare Apple Silicon runtimes`
 - [ ] vLLM serving on an NVIDIA GPU | `✨ feat(vllm): add serving guide`
 
-### Release
-
-- [ ] Code review, then `🚀 release: v0.1.0`
-
 ## Not verified yet
 
 - Case 05 (hosted API): no key was provided.
-- CPU and CUDA devices: only Apple MPS was run.
-- CI: it has not run on GitHub because nothing is pushed.
+- CUDA was not run. CPU ran once on the FLEURS clips and its speed is not recorded.

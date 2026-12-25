@@ -22,5 +22,6 @@ including the symlinks. Follow my nearby Python projects closely." (translated f
 
 ## What it is not
 
-Not a benchmark of accuracy or speed, and not a production transcription service. Fine-tuning,
-vLLM serving and forced alignment of known text are out of scope for now.
+Not a benchmark of accuracy or speed, and not a production transcription service. Fine-tuning is out of
+scope. Forced alignment of known text and vLLM serving are not part of `v0.1.0`; they are later
+phases in [ROADMAP.md](ROADMAP.md).

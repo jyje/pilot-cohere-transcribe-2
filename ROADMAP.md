@@ -8,10 +8,11 @@ comparison. Task level detail and commit titles live in [PLAN.md](PLAN.md).
 ```mermaid
 flowchart LR
   P1[1. Local basics] --> P2[2. Compare nano and 2b]
-  P2 --> P3[3. Your own audio]
+  P2 --> R[v0.1.0]
+  R --> P3[3. Your own audio]
   P3 --> P4[4. Alignment and hosted API]
   P4 --> P5[5. Faster runtimes and serving]
-  P5 --> R[v0.1.0 and beyond]
+  P5 --> L[Later releases]
 ```
 
 | Phase | Goal | Done when | Needs | Status |
