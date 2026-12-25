@@ -1,0 +1,24 @@
+# Private working notes. Never published.
+temp/
+
+# Secrets. .env.sample is the tracked template.
+.env
+.env.*
+!.env.sample
+
+# OS / editor
+.DS_Store
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Your own recordings
+audio/

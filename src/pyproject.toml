@@ -1,0 +1,42 @@
+[project]
+name = "pilot-cohere-transcribe-2"
+version = "0.1.0"
+description = "Run Cohere Transcribe 2 locally on English and Korean speech"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "accelerate>=1.0",
+    "httpx>=0.27",
+    "python-dotenv>=1.2.3",
+    "transformers[torch,audio]>=5.27,<6",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "ipykernel>=6.29.0",
+    "jupyterlab>=4.0",
+    "nbconvert>=7.16.0",
+]
+
+[dependency-groups]
+dev = [
+    "nbformat>=5.10.0",
+    "pytest>=8.0.0",
+    "ruff>=0.17.6",
+    "ty>=0.0.115",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "BLE", "RUF", "ISC", "TRY"]
+ignore = ["TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks put the sys.path setup before their imports on purpose.
+"*.ipynb" = ["E402"]

@@ -1,0 +1,62 @@
+{
+  "source": "https://huggingface.co/datasets/google/fleurs",
+  "split": "test",
+  "license": "CC BY 4.0",
+  "attribution": "FLEURS, Google (Conneau et al., 2022). Clips are unmodified. reference is the dataset's normalized transcription.",
+  "samples": [
+    {
+      "sample_id": "fleurs-en-1",
+      "language": "en",
+      "audio": "en/10052240106321793346.wav",
+      "duration_s": 8.76,
+      "sample_rate": 16000,
+      "reference": "all nouns alongside the word sie for you always begin with a capital letter even in the middle of a sentence",
+      "raw_reference": "All nouns, alongside the word Sie for you, always begin with a capital letter, even in the middle of a sentence."
+    },
+    {
+      "sample_id": "fleurs-en-2",
+      "language": "en",
+      "audio": "en/10197164397713068203.wav",
+      "duration_s": 5.76,
+      "sample_rate": 16000,
+      "reference": "the cabbage juice changes color depending on how acidic or basic alkaline the chemical is",
+      "raw_reference": "The cabbage juice changes color depending on how acidic or basic (alkaline) the chemical is."
+    },
+    {
+      "sample_id": "fleurs-en-3",
+      "language": "en",
+      "audio": "en/10233995782544396174.wav",
+      "duration_s": 4.32,
+      "sample_rate": 16000,
+      "reference": "many people don't think about them as dinosaurs because they have feathers and can fly",
+      "raw_reference": "Many people don't think about them as dinosaurs because they have feathers and can fly."
+    },
+    {
+      "sample_id": "fleurs-ko-1",
+      "language": "ko",
+      "audio": "ko/10107571163062229727.wav",
+      "duration_s": 8.94,
+      "sample_rate": 16000,
+      "reference": "염소 사육은 대략 일만 년 전에 이란의 자그로스산맥에서 시작한 것으로 보입니다",
+      "raw_reference": "염소 사육은 대략 일만 년 전에 이란의 자그로스산맥에서 시작한 것으로 보입니다."
+    },
+    {
+      "sample_id": "fleurs-ko-2",
+      "language": "ko",
+      "audio": "ko/10115200572671025618.wav",
+      "duration_s": 9.9,
+      "sample_rate": 16000,
+      "reference": "합금은 기본적으로 금속 두 개 이상의 혼합물이다 주기율표 상에 원소가 많이 있다는 것을 잊지 마라",
+      "raw_reference": "합금은 기본적으로 금속 두 개 이상의 혼합물이다. 주기율표 상에 원소가 많이 있다는 것을 잊지 마라."
+    },
+    {
+      "sample_id": "fleurs-ko-3",
+      "language": "ko",
+      "audio": "ko/10162998993480425742.wav",
+      "duration_s": 7.02,
+      "sample_rate": 16000,
+      "reference": "그래도 관계자의 조언을 듣고 모든 표지판을 지키고 안전 경고에 세심한 주의를 기울여야 합니다",
+      "raw_reference": "그래도 관계자의 조언을 듣고 모든 표지판을 지키고, 안전 경고에 세심한 주의를 기울여야 합니다."
+    }
+  ]
+}
