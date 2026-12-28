@@ -12,34 +12,34 @@ models.
 
 ## cohere-transcribe-2.0-nano
 
-Device `mps`, `bfloat16`, loaded in 5.7 s.
+Device `mps`, `bfloat16`, loaded in 2.1 s.
 
-| clip | audio | seconds, mean (min to max) | speed | WER | CER | matches expected | word start difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| en_us-1671__row_000110 | 10.0 s | 0.34 (0.33 to 0.35) | 29.9x | 0.0% | 0.0% | yes | 0 ms |
-| en_us-1852__row_000300 | 25.7 s | 0.76 (0.72 to 0.82) | 33.8x | 11.9% | 6.3% | yes | n/a |
-| ko_kr-1670__row_000138 | 25.8 s | 0.96 (0.93 to 0.99) | 26.8x | 33.3% | 28.9% | yes | 0 ms |
-| ko_kr-1679__row_000071 | 10.0 s | 0.34 (0.31 to 0.39) | 29.5x | 83.3% | 4.0% | yes | 0 ms |
-| fleurs-en-1 | 8.8 s | 0.90 (0.49 to 1.55) | 9.7x | 9.5% | 3.4% | no | n/a |
-| fleurs-en-2 | 5.8 s | 0.40 (0.36 to 0.43) | 14.4x | 6.7% | 2.7% | no | n/a |
-| fleurs-en-3 | 4.3 s | 0.40 (0.24 to 0.59) | 10.8x | 0.0% | 0.0% | yes | n/a |
-| fleurs-ko-1 | 8.9 s | 0.40 (0.31 to 0.52) | 22.5x | 27.3% | 3.0% | no | n/a |
-| fleurs-ko-2 | 9.9 s | 0.35 (0.33 to 0.37) | 28.7x | 13.3% | 2.5% | no | n/a |
-| fleurs-ko-3 | 7.0 s | 0.39 (0.36 to 0.41) | 18.0x | 0.0% | 0.0% | yes | n/a |
+| clip | audio | seconds, mean (min to max) | speed | WER | WER (no ko space) | CER | matches expected | word start difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| en_us-1671__row_000110 | 10.0 s | 0.30 (0.30 to 0.31) | 32.9x | 0.0% | 0.0% | 0.0% | yes | 0 ms |
+| en_us-1852__row_000300 | 25.7 s | 0.64 (0.64 to 0.65) | 39.9x | 11.9% | 11.9% | 6.3% | yes | n/a |
+| ko_kr-1670__row_000138 | 25.8 s | 0.76 (0.76 to 0.77) | 33.9x | 33.3% | 18.2% | 28.9% | yes | 0 ms |
+| ko_kr-1679__row_000071 | 10.0 s | 0.25 (0.24 to 0.25) | 40.5x | 83.3% | 16.7% | 4.0% | yes | 0 ms |
+| fleurs-en-1 | 8.8 s | 0.31 (0.29 to 0.35) | 28.2x | 9.5% | 9.5% | 3.4% | no | n/a |
+| fleurs-en-2 | 5.8 s | 0.24 (0.23 to 0.27) | 23.8x | 6.7% | 6.7% | 2.7% | no | n/a |
+| fleurs-en-3 | 4.3 s | 0.20 (0.19 to 0.21) | 21.3x | 0.0% | 0.0% | 0.0% | yes | n/a |
+| fleurs-ko-1 | 8.9 s | 0.29 (0.28 to 0.29) | 31.3x | 27.3% | 9.1% | 3.0% | no | n/a |
+| fleurs-ko-2 | 9.9 s | 0.31 (0.30 to 0.32) | 32.0x | 13.3% | 13.3% | 2.5% | no | n/a |
+| fleurs-ko-3 | 7.0 s | 0.30 (0.29 to 0.32) | 23.3x | 0.0% | 0.0% | 0.0% | yes | n/a |
 
 ## cohere-transcribe-2.0
 
-Device `mps`, `bfloat16`, loaded in 4.7 s.
+Device `mps`, `bfloat16`, loaded in 2.6 s.
 
-| clip | audio | seconds, mean (min to max) | speed | WER | CER | matches expected | word start difference |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| en_us-1671__row_000110 | 10.0 s | 0.87 (0.82 to 0.89) | 11.5x | 0.0% | 0.0% | yes | 0 ms |
-| en_us-1852__row_000300 | 25.7 s | 1.99 (1.94 to 2.02) | 12.9x | 11.9% | 6.7% | yes | 0 ms |
-| ko_kr-1670__row_000138 | 25.8 s | 2.54 (2.39 to 2.79) | 10.2x | 33.3% | 28.9% | yes | 0 ms |
-| ko_kr-1679__row_000071 | 10.0 s | 2.00 (1.10 to 2.64) | 5.0x | 50.0% | 4.0% | yes | 0 ms |
-| fleurs-en-1 | 8.8 s | 1.29 (0.73 to 2.14) | 6.8x | 9.5% | 3.4% | no | n/a |
-| fleurs-en-2 | 5.8 s | 0.68 (0.61 to 0.78) | 8.5x | 6.7% | 2.7% | no | n/a |
-| fleurs-en-3 | 4.3 s | 0.62 (0.55 to 0.75) | 6.9x | 0.0% | 0.0% | yes | n/a |
-| fleurs-ko-1 | 8.9 s | 0.89 (0.81 to 1.04) | 10.0x | 27.3% | 3.0% | no | n/a |
-| fleurs-ko-2 | 9.9 s | 1.01 (1.00 to 1.03) | 9.8x | 13.3% | 2.5% | no | n/a |
-| fleurs-ko-3 | 7.0 s | 0.85 (0.77 to 0.94) | 8.3x | 0.0% | 0.0% | yes | n/a |
+| clip | audio | seconds, mean (min to max) | speed | WER | WER (no ko space) | CER | matches expected | word start difference |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| en_us-1671__row_000110 | 10.0 s | 0.78 (0.77 to 0.79) | 12.9x | 0.0% | 0.0% | 0.0% | yes | 0 ms |
+| en_us-1852__row_000300 | 25.7 s | 1.83 (1.80 to 1.85) | 14.0x | 11.9% | 11.9% | 6.7% | yes | 0 ms |
+| ko_kr-1670__row_000138 | 25.8 s | 1.99 (1.98 to 2.00) | 12.9x | 33.3% | 18.2% | 28.9% | yes | 0 ms |
+| ko_kr-1679__row_000071 | 10.0 s | 0.69 (0.68 to 0.70) | 14.5x | 50.0% | 16.7% | 4.0% | yes | 0 ms |
+| fleurs-en-1 | 8.8 s | 0.71 (0.70 to 0.72) | 12.4x | 9.5% | 9.5% | 3.4% | no | n/a |
+| fleurs-en-2 | 5.8 s | 0.59 (0.58 to 0.61) | 9.8x | 6.7% | 6.7% | 2.7% | no | n/a |
+| fleurs-en-3 | 4.3 s | 0.48 (0.46 to 0.51) | 9.1x | 0.0% | 0.0% | 0.0% | yes | n/a |
+| fleurs-ko-1 | 8.9 s | 0.74 (0.72 to 0.76) | 12.2x | 27.3% | 9.1% | 3.0% | no | n/a |
+| fleurs-ko-2 | 9.9 s | 0.80 (0.78 to 0.83) | 12.4x | 13.3% | 13.3% | 2.5% | no | n/a |
+| fleurs-ko-3 | 7.0 s | 0.70 (0.69 to 0.72) | 10.0x | 0.0% | 0.0% | 0.0% | yes | n/a |

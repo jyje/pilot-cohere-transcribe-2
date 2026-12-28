@@ -20,6 +20,9 @@ class FakeTranscriber:
     def align(self, audio, language, mode="verbatim"):
         return Alignment("Hello, world.", [Word("Hello,", 0.1, 0.5), Word("world.", 0.6, 1.0)])
 
+    def force_align(self, audio, text, language, mode="verbatim"):
+        return Alignment(text, [Word(w, 0.1, 0.5) for w in text.split()])
+
 
 def sample(words: list) -> Sample:
     outputs = {"verbatim": {"transcript": "hello world", "words": words}}
@@ -38,8 +41,20 @@ def test_evaluate_warms_up_then_repeats_and_scores():
     assert result.seconds == [1, 1, 1]
     assert result.speed == 4.0
     assert result.wer == 0.0
+    assert result.wer_ko_space == 0.0
     assert result.matches_expected
     assert result.start_error_ms == pytest.approx(50)
+
+
+def test_evaluate_skips_align_when_requested_or_language_is_none():
+    fake = FakeTranscriber()
+    auto_sample = Sample("auto-1", None, Path("auto.wav"), 2.0, "hello world", {})
+
+    results = evaluate(fake, [auto_sample], 1, skip_align=True)
+
+    assert results[0].language is None
+    assert results[0].start_error_ms is None
+    assert "WER (no ko space)" in markdown_table(results)
 
 
 def test_table_says_when_words_differ():
