@@ -24,6 +24,8 @@ class Word:
 class Alignment:
     text: str
     words: list[Word]
+    unaligned_words: tuple[str, ...] = ()
+    alignment_error: str | None = None
 
 
 class Transcriber(Protocol):
@@ -35,6 +37,10 @@ class Transcriber(Protocol):
     ) -> list[str]: ...
 
     def align(self, audio: Path, language: str, mode: str = "verbatim") -> Alignment: ...
+
+    def force_align(
+        self, audio: Path, text: str, language: str, mode: str = "verbatim"
+    ) -> Alignment: ...
 
 
 def pick_device(requested: str | None, *, cuda: bool, mps: bool) -> str:
@@ -106,4 +112,40 @@ class LocalTranscriber:
             audio_chunk_index=inputs["audio_chunk_index"],
         )[0]
         words = [Word(c["text"], *c["timestamp"]) for c in result["chunks"]]
-        return Alignment(texts[0], words)
+        return Alignment(
+            texts[0],
+            words,
+            tuple(result.get("unaligned_words", ())),
+            result.get("alignment_error"),
+        )
+
+    def force_align(
+        self, audio: Path, text: str, language: str, mode: str = "verbatim"
+    ) -> Alignment:
+        """Align a known transcript to audio by running the encoder without decoding."""
+        import torch
+
+        inputs = self._inputs([audio], language, mode)
+        with torch.inference_mode():
+            encoder_outputs = self.model.model.encoder(
+                inputs["input_features"],
+                attention_mask=inputs["attention_mask"],
+                output_hidden_states=True,
+            )
+            alignment_logits = self.model.get_alignment_logits(
+                encoder_outputs, inputs["input_features"], inputs["attention_mask"]
+            )
+        result = self.processor.align_word_timestamps(
+            text,
+            alignment_logits,
+            inputs["attention_mask"],
+            language=language,
+            audio_chunk_index=inputs["audio_chunk_index"],
+        )
+        words = [Word(c["text"], *c["timestamp"]) for c in result["chunks"]]
+        return Alignment(
+            text,
+            words,
+            tuple(result.get("unaligned_words", ())),
+            result.get("alignment_error"),
+        )
