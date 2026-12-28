@@ -33,25 +33,45 @@ flowchart LR
 | [cohere-transcribe-2.0-nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | 450M | 0.9 GB | `nano` (default) |
 | [cohere-transcribe-2.0](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) | 2B | 4.3 GB | `2b` |
 
-## Quick start
+## Re-downloading and cleaning up models
 
-Requires [uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com).
+Model weights are not kept in Git (and are removed when freeing disk space). To re-download them
+later into `model/`, run from the repo root (requires [uv](https://docs.astral.sh/uv/) and
+[Git LFS](https://git-lfs.com)):
 
 ```bash
 cd model
+# nano (default, ~0.9 GB weights; ~1.7 GB before dedup)
 GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
-cd cohere-transcribe-2.0-nano && git lfs install --local && git lfs pull && git lfs dedup
+cd cohere-transcribe-2.0-nano
+git checkout 5c711e69110b7a9759876fe2e1ad4d831ab7bdc8
+git lfs install --local && git lfs pull && git lfs dedup
+cd ..
+
+# 2b (~4.3 GB weights; ~8.0 GB before dedup, keep ~10 GB free)
+GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+cd cohere-transcribe-2.0
+git checkout 48365bd792a8542f8a833ee468c261106a9dc80d
+git lfs install --local && git lfs pull && git lfs dedup
 cd ../../src
+```
+
+Then sync the Python environment and verify:
+
+```bash
 uv sync
 uv run python doctor.py
 uv run python -m case01_quickstart.main
+uv run python -m case01_quickstart.main --model 2b --audio path/to/file.wav --language ko
 ```
 
-For the large model, clone `cohere-transcribe-2.0` the same way and add `--model 2b`. Your own file:
+To free disk space again (removes ~9.8 GB without dedup; keeps `model/README.md` and `.gitkeep`):
 
 ```bash
-uv run python -m case01_quickstart.main --audio path/to/file.wav --language ko
+rm -rf model/cohere-transcribe-2.0 model/cohere-transcribe-2.0-nano
 ```
+
+Full setup notes (LFS pointers, revisions, disk usage): [docs/02-model.md](docs/02-model.md).
 
 ## Cases
 
@@ -64,6 +84,8 @@ uv run python -m case01_quickstart.main --audio path/to/file.wav --language ko
 | `case05_cohere_api` | Hosted API (needs a key, not run) | none |
 | `case06_long_audio` | Audio over 35 s | [03](src/notebooks/03-timestamps-and-long-audio.ipynb) |
 | `case07_compare_models` | Both models, same clips | [04](src/notebooks/04-compare-models.ipynb) |
+| `case08_eval_manifest` | Evaluate a JSON manifest (WER, Korean-spacing WER, CER) | none |
+| `case09_forced_align` | Forced alignment of a known transcript | none |
 
 ## Results
 
@@ -72,13 +94,15 @@ ship with each model. This is a behavior check, not a benchmark.
 
 | | nano | 2b |
 | --- | --- | --- |
-| Speed, times real time (measured 2026-12-20) | 27 to 34 | 5 to 13 |
+| Speed, times real time (measured 2026-12-28) | 33 to 41 | 13 to 15 |
 | Text matches the model's published output | 4 of 4 | 4 of 4 |
 | Auto language detection equals explicit | 4 of 4 | 4 of 4 |
+| Forced alignment start-time diff (4 model clips) | 0 ms | 0 ms |
 | `clean` removed fillers (synthetic speech) | English yes, Korean no | English yes, Korean no |
 
 Details and caveats: [examples and results](docs/03-examples.md),
-[full comparison](docs/results/model-comparison.md).
+[full comparison](docs/results/model-comparison.md),
+[FLEURS manifest evaluation](docs/results/fleurs-manifest.md).
 
 ## References
 

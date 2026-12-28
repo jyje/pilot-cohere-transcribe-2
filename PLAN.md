@@ -41,19 +41,19 @@ work and one commit. Nothing is committed or pushed without the user's approval.
 
 ### Release v0.1.0
 
-- [ ] CI passes on `main`
-- [ ] Code review, then `🚀 release: v0.1.0`
+- [x] CI passes on `main`
+- [x] Code review, then `🚀 release: v0.1.0` (tag `v0.1.0` published)
 
 ### Phase 3: your own audio
 
 - [ ] Choose recordings that may be used and write references; keep them out of Git
-- [ ] WER that ignores Korean spacing, next to the current WER and CER
-- [ ] Manifest based evaluation (audio, language, reference) | `✨ feat(eval): evaluate a manifest of recordings`
+- [x] WER that ignores Korean spacing, next to the current WER and CER
+- [x] Manifest based evaluation (audio, language, reference) | `✨ feat(eval): evaluate a manifest of recordings`
 - [ ] Report WER and CER per model, with Korean spacing and number formats discussed | `✅ test(eval): record own-audio results`
 
 ### Phase 4: alignment and hosted API
 
-- [ ] Forced alignment of known text | `✨ feat(align): align a given transcript`
+- [x] Forced alignment of known text | `✨ feat(align): align a given transcript`
 - [ ] Run case 05 with `CO_API_KEY`, only with permission to upload | `✅ test(api): record hosted results`
 
 ### Phase 5: runtimes
@@ -63,5 +63,7 @@ work and one commit. Nothing is committed or pushed without the user's approval.
 
 ## Not verified yet
 
+- Own-audio recordings (Phase 3): manifest evaluation ran on the public FLEURS manifest (`src/samples/fleurs/samples.json`); personal recordings were not added.
 - Case 05 (hosted API): no key was provided.
 - CUDA was not run. CPU ran once on the FLEURS clips and its speed is not recorded.
+- Phase 5 runtimes (mlx-audio / GGUF / vLLM) were not run.

@@ -21,6 +21,8 @@ uv run python -m case04_word_timestamps.main
 uv run python -m case05_cohere_api.main
 uv run python -m case06_long_audio.main
 uv run python -m case07_compare_models.main --write
+uv run python -m case08_eval_manifest.main --manifest samples/fleurs/samples.json --all-models
+uv run python -m case09_forced_align.main --model nano --samples all
 ```
 
 ## Notebooks
@@ -61,10 +63,13 @@ Apple M2, 16 GB, MPS, `bfloat16`, torch 2.15.0, transformers 5.27.0. Speed and F
 
 WER and CER compare with the FLEURS reference text, after removing case and punctuation.
 
-- The short Korean clip shows 50 to 83% WER but 4% CER. Korean spacing and one particle differ, and
-  with only a few words each difference weighs a lot. Look at CER for Korean.
-- The long Korean clip shows 29% CER for both models. Its reference writes English names next to
+- The short Korean clip shows 50% (`2b`) to 83.3% (`nano`) WER, but only 16.7% `WER (no ko space)`
+  and 4.0% CER for both models. That difference came purely from Korean spacing.
+- `fleurs-ko-1` drops from 27.3% WER to 9.1% `WER (no ko space)` (3.0% CER) for both models.
+- The long Korean clip shows 28.9% CER for both models. Its reference writes English names next to
   the Korean ones, which neither transcript contains.
+- Forced alignment (`case09_forced_align`) matched the published word start times with 0 ms mean
+  difference on all four model clips for both `nano` and `2b`.
 
 ## Not verified
 

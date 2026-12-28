@@ -21,6 +21,8 @@ uv run python -m case04_word_timestamps.main
 uv run python -m case05_cohere_api.main
 uv run python -m case06_long_audio.main
 uv run python -m case07_compare_models.main --write
+uv run python -m case08_eval_manifest.main --manifest samples/fleurs/samples.json --all-models
+uv run python -m case09_forced_align.main --model nano --samples all
 ```
 
 ## 노트북
@@ -61,10 +63,13 @@ uv run jupyter nbconvert --to notebook --execute --inplace 01-quickstart.ipynb
 
 WER과 CER은 대소문자와 문장부호를 뺀 뒤 FLEURS 정답 문장과 비교한 값입니다.
 
-- 짧은 한국어 클립은 WER 50~83%지만 CER은 4%입니다. 띄어쓰기와 조사 하나가 다른데, 단어가 몇 개
-  없어 영향이 크게 잡힙니다. 한국어는 CER을 보는 편이 낫습니다.
-- 긴 한국어 클립은 두 모델 모두 CER 29%입니다. 정답 문장에 한국어 이름 옆에 영어 이름이 함께 적혀
+- 짧은 한국어 클립은 WER이 `2b` 50.0%, `nano` 83.3%지만, `WER (no ko space)`는 두 모델 모두
+  16.7%(CER 4.0%)로 같습니다. 차이는 순수하게 띄어쓰기 때문입니다.
+- `fleurs-ko-1`은 두 모델 모두 WER 27.3%에서 `WER (no ko space)` 9.1%(CER 3.0%)로 줄어듭니다.
+- 긴 한국어 클립은 두 모델 모두 CER 28.9%입니다. 정답 문장에 한국어 이름 옆에 영어 이름이 함께 적혀
   있는데, 전사문에는 영어 이름이 없습니다.
+- Forced alignment(`case09_forced_align`)은 두 모델 모두 모델 내장 클립 4개에서 공개된 단어 시작
+  시각과 평균 차이 0 ms를 보였습니다.
 
 ## 확인하지 않은 것
 

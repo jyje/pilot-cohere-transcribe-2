@@ -30,6 +30,8 @@ src/                       uv app, Python 3.13
   case05_cohere_api/       hosted API, needs CO_API_KEY
   case06_long_audio/       audio over 35 s
   case07_compare_models/   both models, writes docs/results/
+  case08_eval_manifest/    evaluate a JSON manifest of recordings
+  case09_forced_align/     forced alignment of a known transcript
   notebooks/               executed verification notebooks
   tests/                   offline pytest suite
   doctor.py                environment and model diagnostics
